@@ -103,11 +103,10 @@ CONFIG_EQUIPOS = {
     "TD079": {"orden": 8,  "grupo": "DTH"},
     "TD080": {"orden": 9,  "grupo":"DTH"},
     "TD081": {"orden": 10,  "grupo": "DTH"},
-    "TD082": {"orden": 11,  "grupo": "DTH"},
-    "TD083": {"orden": 12,  "grupo":"DTH"},
+    "TD083": {"orden": 11,  "grupo": "DTH"},
 
-    "TD079": {"orden": 13,  "grupo": "FUERA"},
-    "TD074": {"orden": 14,  "grupo": "FUERA"},
+    "TD074": {"orden": 12,  "grupo": "FUERA"},
+    "TD082": {"orden": 13,  "grupo": "FUERA"},
 }
 
 if file:
