@@ -103,6 +103,7 @@ CONFIG_EQUIPOS = {
     "TD080": {"orden": 8,  "grupo": "DTH"},
     "TD081": {"orden": 9,  "grupo": "DTH"},
     "TD083": {"orden": 10, "grupo": "DTH"},
+
     
 }
 
