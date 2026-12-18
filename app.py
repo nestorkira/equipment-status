@@ -124,6 +124,8 @@ if file:
     # Mapeo seguro (evita el KeyError si aparece un equipo no listado)
     df["Orden"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS.get(x, {"orden": 99})["orden"])
     df["Grupo"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS.get(x, {"grupo": "OTROS"})["grupo"])
+    # Excluir equipos del grupo FUERA (Fuera de Plan)
+    df = df[df["Grupo"] != "FUERA"].copy()
 
     df["Hora Inicio"] = df["Hora Inicio"].apply(convertir_hora)
     df["Hora Fin"] = df["Hora Fin"].apply(convertir_hora)
