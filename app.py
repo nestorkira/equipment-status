@@ -28,7 +28,7 @@ elif turno == "T/N" and hora >= 0:
     mostrar_proyeccion = True
 
 titulo = (
-    f"<b style='color:black; font-size:30px';font-size:10px;>"
+    f"<b style='color:black; font-size:30px;'>"
     f"ESTADO DE EQUIPOS - OPERACIÓN {fecha_str} {turno}"
     f"</b>"
 )
@@ -47,7 +47,6 @@ st.markdown("""
 /* Fondo general */
 .main, .stApp {
     background-color: #FFFFFF !important;
-            
 }
 
 /* Fondo de los contenedores */
@@ -98,27 +97,33 @@ CONFIG_EQUIPOS = {
     "TD011": {"orden": 3,  "grupo": "DTH"},
     "TD031": {"orden": 4,  "grupo": "DTH"},
     "TD072": {"orden": 5,  "grupo": "DTH"},
-    "TD076": {"orden": 6,  "grupo": "DTH"},
-    "TD079": {"orden": 7,  "grupo": "DTH"},
-    "TD080": {"orden": 8,  "grupo": "DTH"},
-    "TD081": {"orden": 9,  "grupo": "DTH"},
-    "TD083": {"orden": 10, "grupo": "DTH"},
+    "TD073": {"orden": 6,  "grupo": "DTH"},
+    "TD076": {"orden": 7,  "grupo": "DTH"},
+    "TD079": {"orden": 8,  "grupo": "DTH"},
+    "TD080": {"orden": 9,  "grupo": "DTH"},
+    "TD081": {"orden": 10, "grupo": "DTH"},
+    "TD083": {"orden": 11, "grupo": "DTH"},
 
-    "TD77": {"orden": 11, "grupo": "FUERA"},
-    "TD74": {"orden": 12, "grupo": "FUERA"},
-    "TD82": {"orden": 13, "grupo": "FUERA"},    
+    "TD077": {"orden": 12, "grupo": "FUERA"},
+    "TD074": {"orden": 13, "grupo": "FUERA"},
+    "TD082": {"orden": 14, "grupo": "FUERA"},    
 }
 
 if file:
     df = pd.read_excel(file)
 
-    df["Orden"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS[x]["orden"])
-    df["Grupo"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS[x]["grupo"])
-
     columnas = ["Equipo", "Hora Inicio", "Hora Fin", "Descripcion", "Estado"]
     if not all(col in df.columns for col in columnas):
         st.error("El archivo debe contener: Equipo, Hora Inicio, Hora Fin, Descripcion, Estado")
         st.stop()
+
+    # Limpia espacios en blanco en los nombres de equipos y descarta filas vacías
+    df["Equipo"] = df["Equipo"].astype(str).str.strip()
+    df = df[df["Equipo"] != "nan"].copy()
+
+    # Mapeo seguro (evita el KeyError si aparece un equipo no listado)
+    df["Orden"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS.get(x, {"orden": 99})["orden"])
+    df["Grupo"] = df["Equipo"].map(lambda x: CONFIG_EQUIPOS.get(x, {"grupo": "OTROS"})["grupo"])
 
     df["Hora Inicio"] = df["Hora Inicio"].apply(convertir_hora)
     df["Hora Fin"] = df["Hora Fin"].apply(convertir_hora)
@@ -127,7 +132,7 @@ if file:
     df["DuracionTexto"] = df["Duracion"].apply(
         lambda x: (
             f"{int(x.total_seconds()//3600):02d}:{int((x.total_seconds()%3600)//60):02d}"
-            if x.total_seconds() >= 1800 else ""
+            if pd.notna(x) and x.total_seconds() >= 1800 else ""
         )
     )
 
@@ -149,7 +154,7 @@ if file:
         eq = row["Equipo"]
         ub = str(row["Ubicacion"]).strip()
 
-        ub_base = ub.split()[0]
+        ub_base = ub.split()[0] if ub else ""
 
         if ub_base == "Ferrobamba":
             return f"<b style='color:#4085DC'>{eq}</b>"
@@ -249,17 +254,17 @@ if file:
     )
 
     fig.update_layout(
-    annotations=[
-        dict(
-            text="🔷 Ferrobamba&nbsp;&nbsp;&nbsp;&nbsp;🔶 Chalcobamba",
-            x=0.475,
-            y=1.025,
-            xref="paper",
-            yref="paper",
-            showarrow=False,
-            font=dict(size=16, color="black"),
-            xanchor="center",
-            align="center"
+        annotations=[
+            dict(
+                text="🔷 Ferrobamba&nbsp;&nbsp;&nbsp;&nbsp;🔶 Chalcobamba",
+                x=0.475,
+                y=1.025,
+                xref="paper",
+                yref="paper",
+                showarrow=False,
+                font=dict(size=16, color="black"),
+                xanchor="center",
+                align="center"
             )
         ]
     )
@@ -381,7 +386,7 @@ if file:
 
     df_resumen["Producción acumulada"] = df_resumen["Producción acumulada"].fillna("00:00")
 
-    df_resumen["Orden"] = df_resumen["Equipo"].map(lambda x: CONFIG_EQUIPOS[x]["orden"])
+    df_resumen["Orden"] = df_resumen["Equipo"].map(lambda x: CONFIG_EQUIPOS.get(x, {"orden": 99})["orden"])
 
     df_resumen = (
         df_resumen
@@ -505,39 +510,39 @@ if file:
     ).reset_index()
 
     df_pivot["DM"] = (
-    (
-        df_pivot.get("Tiempo de Producción", 0) + 
-        df_pivot.get("Tiempo de NO Producción", 0) + 
-        df_pivot.get("Retraso Operativo Planificado", 0) + 
-        df_pivot.get("Retraso Operativo NO Planificado", 0) 
-    )/
-    (
-        df_pivot.get("Tiempo de Producción", 0) +
-        df_pivot.get("Tiempo de NO Producción", 0) +
-        df_pivot.get("Retraso Operativo Planificado", 0) +
-        df_pivot.get("Retraso Operativo NO Planificado", 0) +
-        df_pivot.get("PERDIDA DE EQUIPO PLANIFICADA", 0) +
-        df_pivot.get("PERDIDA DE EQUIPO NO PLANIFICADA", 0) + 
-        df_pivot.get("ECT", 0)
-    )
+        (
+            df_pivot.get("Tiempo de Producción", 0) + 
+            df_pivot.get("Tiempo de NO Producción", 0) + 
+            df_pivot.get("Retraso Operativo Planificado", 0) + 
+            df_pivot.get("Retraso Operativo NO Planificado", 0) 
+        ) /
+        (
+            df_pivot.get("Tiempo de Producción", 0) +
+            df_pivot.get("Tiempo de NO Producción", 0) +
+            df_pivot.get("Retraso Operativo Planificado", 0) +
+            df_pivot.get("Retraso Operativo NO Planificado", 0) +
+            df_pivot.get("PERDIDA DE EQUIPO PLANIFICADA", 0) +
+            df_pivot.get("PERDIDA DE EQUIPO NO PLANIFICADA", 0) + 
+            df_pivot.get("ECT", 0)
+        )
     )
 
     df_pivot["DM"] = df_pivot["DM"].fillna(0)
 
     df_pivot["UE"] = (
-    df_pivot.get("Tiempo de Producción", 0) /
-    (
-        df_pivot.get("Tiempo de Producción", 0) +
-        df_pivot.get("Tiempo de NO Producción", 0) +
-        df_pivot.get("Retraso Operativo Planificado", 0) +
-        df_pivot.get("Retraso Operativo NO Planificado", 0)
-    )
+        df_pivot.get("Tiempo de Producción", 0) /
+        (
+            df_pivot.get("Tiempo de Producción", 0) +
+            df_pivot.get("Tiempo de NO Producción", 0) +
+            df_pivot.get("Retraso Operativo Planificado", 0) +
+            df_pivot.get("Retraso Operativo NO Planificado", 0)
+        )
     )
 
     df_pivot["UE"] = df_pivot["UE"].fillna(0)
 
     df_pivot["Tipo"] = df_pivot["Equipo"].apply(
-    lambda x: "RTR" if x in ["TD091", "TD092"] else "DTH"
+        lambda x: "RTR" if x in ["TD091", "TD092"] else "DTH"
     )
 
     promedios = (
@@ -554,7 +559,7 @@ if file:
             "<div style='margin-top:-80px; margin-bottom:-5px;'>"
             "<h2 style='text-align:center; color:black; font-weight:700;'>"
             "ESTADO ACTUAL POR EQUIPO"
-            "</h2>",
+            "</h2></div>",
             unsafe_allow_html=True
         )
         
@@ -571,7 +576,7 @@ if file:
             "<div style='margin-top:-80px; margin-bottom:-5px;'>"
             "<h2 style='text-align:center; color:black; font-weight:700;'>"
             "AVANCE"
-            "</h2>",
+            "</h2></div>",
             unsafe_allow_html=True
         )
 
@@ -621,10 +626,10 @@ if file:
             rtr_proj_txt = "<span style='font-size:32px;'>⏳</span>"
 
         st.markdown(
-                "<div style='margin-top:-80px; margin-bottom:-5px;'>"
-                "<h2 style='text-align:center; color:black; font-weight:700;'>PROYECCIÓN</h2>",
-                unsafe_allow_html=True
-            )
+            "<div style='margin-top:-80px; margin-bottom:-5px;'>"
+            "<h2 style='text-align:center; color:black; font-weight:700;'>PROYECCIÓN</h2></div>",
+            unsafe_allow_html=True
+        )
 
         p1, p2 = st.columns(2)
 
@@ -685,7 +690,7 @@ if file:
 
         st.markdown(
             "<h4 style='text-align:center; color:black; font-weight:700;'>"
-            "DISPONILIDAD MECANICA Y UTILIZACION EFECTIVA"
+            "DISPONIBILIDAD MECÁNICA Y UTILIZACIÓN EFECTIVA"
             "</h4>",
             unsafe_allow_html=True
         )
@@ -764,7 +769,7 @@ if file:
 
         fig_pie_estado.update_traces(
             customdata=df_pie_estado[["Duracion_HHMM", "Porcentaje"]],
-            texttemplate="%{label}<br>%{customdata[0]}<br>%{percent}",  # <-- incluir %{label}
+            texttemplate="%{label}<br>%{customdata[0]}<br>%{percent}",
             textposition="inside",
             textfont=dict(color="black", size=14),
             hovertemplate="<b>%{label}</b><br>Tiempo acumulado: %{customdata[0]}<br>Porcentaje: %{customdata[1]:.1f}%"
@@ -788,4 +793,3 @@ if file:
             "</h3>",
             unsafe_allow_html=True
         )
-
