@@ -88,25 +88,27 @@ FORMULAS_METRAJE = {
     "TD083": {"a": 23.92*0.80, "b": 20.37},
     "TD091": {"a": 22.45*0.80, "b": 31.79},
     "TD092": {"a": 23.92*0.80, "b": 20.37},
+    "TD093": {"a": 23.93*0.80, "b": 20.37},
 }
 
 CONFIG_EQUIPOS = {
     "TD091": {"orden": 1,  "grupo": "RTR"},
     "TD092": {"orden": 2,  "grupo": "RTR"},
+    "TD093": {"orden": 3,  "grupo": "RTR"},
 
-    "TD011": {"orden": 3,  "grupo": "DTH"},
-    "TD031": {"orden": 4,  "grupo": "DTH"},
-    "TD072": {"orden": 5,  "grupo": "DTH"},
-    "TD073": {"orden": 6,  "grupo": "DTH"},
-    "TD076": {"orden": 7,  "grupo": "DTH"},
-    "TD079": {"orden": 8,  "grupo": "DTH"},
-    "TD080": {"orden": 9,  "grupo": "DTH"},
-    "TD081": {"orden": 10, "grupo": "DTH"},
-    "TD083": {"orden": 11, "grupo": "DTH"},
+    "TD011": {"orden": 4,  "grupo": "DTH"},
+    "TD031": {"orden": 5,  "grupo": "DTH"},
+    "TD072": {"orden": 6,  "grupo": "DTH"},
+    "TD073": {"orden": 7,  "grupo": "DTH"},
+    "TD076": {"orden": 8,  "grupo": "DTH"},
+    "TD079": {"orden": 9,  "grupo": "DTH"},
+    "TD080": {"orden": 10,  "grupo": "DTH"},
+    "TD081": {"orden": 11, "grupo": "DTH"},
+    "TD083": {"orden": 12, "grupo": "DTH"},
 
-    "TD077": {"orden": 12, "grupo": "FUERA"},
-    "TD074": {"orden": 13, "grupo": "FUERA"},
-    "TD082": {"orden": 14, "grupo": "FUERA"},    
+    "TD077": {"orden": 13, "grupo": "FUERA"},
+    "TD074": {"orden": 14, "grupo": "FUERA"},
+    "TD082": {"orden": 16, "grupo": "FUERA"},    
 }
 
 if file:
