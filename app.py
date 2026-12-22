@@ -101,13 +101,14 @@ CONFIG_EQUIPOS = {
     "TD072": {"orden": 6,  "grupo": "DTH"},
     "TD073": {"orden": 7,  "grupo": "DTH"},
     "TD076": {"orden": 8,  "grupo": "DTH"},
-    "TD079": {"orden": 9,  "grupo": "DTH"},
-    "TD080": {"orden": 10,  "grupo": "DTH"},
-    "TD081": {"orden": 11, "grupo": "DTH"},
-    "TD083": {"orden": 12, "grupo": "DTH"},
+    "TD077": {"orden": 9,  "grupo": "DTH"},
+    "TD079": {"orden": 10, "grupo": "DTH"},
+    "TD080": {"orden": 11, "grupo": "DTH"},
+    "TD081": {"orden": 12, "grupo": "DTH"},
+    "TD083": {"orden": 13, "grupo": "DTH"},
 
-    "TD077": {"orden": 13, "grupo": "FUERA"},
-    "TD074": {"orden": 14, "grupo": "FUERA"},
+    "TD077": {"orden": 14, "grupo": "FUERA"},
+    "TD074": {"orden": 15, "grupo": "FUERA"},
     "TD082": {"orden": 16, "grupo": "FUERA"},    
 }
 
